@@ -25,7 +25,7 @@ export default function Page() {
               id="producto-title"
               className="font-heading text-3xl font-bold text-ink md:text-4xl"
             >
-              Una app para estudiar en Windows con una mascota virtual
+              App para estudiar en Windows con una mascota virtual
             </h2>
             <div className="mt-6 grid gap-5 leading-relaxed text-ink-muted md:grid-cols-2">
               <p>

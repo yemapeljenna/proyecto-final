@@ -44,3 +44,7 @@ public/         recursos estáticos
 - Las animaciones son de CSS y respetan `prefers-reduced-motion`.
 - Las mascotas 3D solo se montan mientras están en pantalla.
 - `next.config.ts` silencia un aviso de Turbopack sobre un `import()` dinámico de BoopFace que solo se usa para reintentar la descarga de un skin.
+
+## Organization JSON-LD
+
+No se publica un schema `Organization`: el proyecto es académico y no hay una entidad empresarial detrás. Para añadirlo con datos verificables, primero hace falta confirmar el nombre oficial de la organización, un correo público de contacto y una dirección postal completa (calle, localidad, región, código postal y país). No reutilizar el correo privado de una cuenta ni completar campos con datos supuestos.

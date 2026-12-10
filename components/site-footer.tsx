@@ -14,6 +14,9 @@ const FOOTER_LINKS = [
   { href: "/sobre", label: "Sobre el proyecto" },
   { href: "/privacidad", label: "Privacidad" },
   { href: "/contacto", label: "Contacto" },
+  { href: "/about", label: "About (EN)" },
+  { href: "/contact", label: "Contact (EN)" },
+  { href: "/privacy", label: "Privacy (EN)" },
 ] as const
 
 export function SiteFooter() {

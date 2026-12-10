@@ -15,18 +15,24 @@ export function InfoPage({
   title,
   highlight,
   intro,
+  lang = "es",
+  eyebrow = "Proyecto académico",
+  backLabel = "← Volver a la página principal",
   children,
 }: {
   title: string
   /** Palabra del título con el subrayado rosa. */
   highlight?: string
   intro: string
+  lang?: "en" | "es"
+  eyebrow?: string
+  backLabel?: string
   children: ReactNode
 }) {
   return (
     <>
       <Navbar />
-      <main className="text-ink">
+      <main lang={lang} className="text-ink">
         <section className="bg-dots relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
           {/* Mismo degradado suave que el hero, sin las animaciones. */}
           <div
@@ -35,7 +41,7 @@ export function InfoPage({
           />
           <div className={cn(container, "max-w-3xl")}>
             <p className="text-sm font-semibold tracking-wide text-ink-muted uppercase">
-              Proyecto académico
+              {eyebrow}
             </p>
             <h1 className="mt-3 font-heading text-4xl leading-tight font-bold text-balance text-ink md:text-5xl">
               {withScribble(title, highlight)}
@@ -62,7 +68,7 @@ export function InfoPage({
                 focusRing
               )}
             >
-              ← Volver a la página principal
+              {backLabel}
             </Link>
           </div>
         </section>

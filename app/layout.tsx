@@ -3,7 +3,13 @@ import { Roboto, Space_Grotesk } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE, SITE_URL } from "@/lib/site"
+import {
+  APP_DESCRIPTION,
+  APP_NAME,
+  APP_TAGLINE,
+  PRODUCT_TERMS,
+  SITE_URL,
+} from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 // Favicon: app/icon.svg. Imagen OG: app/opengraph-image.tsx.
@@ -16,11 +22,7 @@ export const metadata: Metadata = {
     template: `%s | ${APP_NAME}`,
   },
   description: APP_DESCRIPTION,
-  keywords: [
-    "app para estudiar en Windows",
-    "mascota virtual para estudiar",
-    "acompañamiento de estudio",
-  ],
+  keywords: [...PRODUCT_TERMS],
   applicationName: APP_NAME,
   alternates: { canonical: "/" },
   openGraph: {

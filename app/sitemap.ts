@@ -8,6 +8,9 @@ const PAGES = [
   { path: "/sobre", priority: 0.6 },
   { path: "/privacidad", priority: 0.3 },
   { path: "/contacto", priority: 0.3 },
+  { path: "/about", priority: 0.5 },
+  { path: "/contact", priority: 0.3 },
+  { path: "/privacy", priority: 0.3 },
 ] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
