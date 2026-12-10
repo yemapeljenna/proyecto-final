@@ -64,11 +64,59 @@ await check(
       .replace(/\s+/g, " ")
       .trim()
     assert.ok(
-      visibleText.length >= 1000,
-      `Expected at least 1,000 characters of server-rendered page text, got ${visibleText.length}`
+      visibleText.length >= 3000,
+      `Expected at least 3,000 characters of server-rendered page text, got ${visibleText.length}`
+    )
+    // Proporción texto/marcado sin los <script> (el payload RSC de Next repite
+    // el texto y no se puede quitar).
+    const markup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    const ratio = visibleText.length / markup.length
+    assert.ok(
+      ratio >= 0.05,
+      `Expected a text/markup ratio of at least 5%, got ${(ratio * 100).toFixed(1)}%`
+    )
+    // Los términos de producto del JSON-LD y meta keywords deben verse en la página.
+    for (const term of [
+      "app para estudiar en Windows",
+      "mascota virtual para estudiar",
+      "acompañamiento de estudio",
+    ]) {
+      assert.ok(
+        visibleText.toLowerCase().includes(term.toLowerCase()),
+        `Product term "${term}" should be visible on the homepage`
+      )
+    }
+    const levels = [...body.matchAll(/<h([1-6])\b/gi)].map(([, n]) => +n)
+    assert.equal(levels.filter((n) => n === 1).length, 1, "Exactly one H1")
+    levels.forEach((n, i) =>
+      assert.ok(
+        i === 0 || n <= levels[i - 1] + 1,
+        `Heading levels skip from h${levels[i - 1]} to h${n}`
+      )
     )
   }
 )
+
+await check("English trust URLs redirect to the Spanish pages", async () => {
+  for (const [from, to] of [
+    ["/about", "/sobre"],
+    ["/contact", "/contacto"],
+    ["/privacy", "/privacidad"],
+  ]) {
+    for (const accept of ["text/html", "text/markdown"]) {
+      const response = await fetch(new URL(from, baseUrl), {
+        headers: { Accept: accept },
+        redirect: "manual",
+      })
+      assert.equal(response.status, 308, `${from} (${accept}) should be 308`)
+      assert.equal(
+        new URL(response.headers.get("location"), baseUrl).pathname,
+        to,
+        `${from} should redirect to ${to}`
+      )
+    }
+  }
+})
 
 await check("Vercel static homepage config varies by Accept", async () => {
   const config = JSON.parse(await readFile("vercel.json", "utf8"))
@@ -149,6 +197,10 @@ await check("llms.txt, sitemap, and robots.txt are published", async () => {
   )
   for (const path of ["sobre", "contacto", "privacidad"]) {
     assert.match(sitemapBody, new RegExp(`<loc>[^<]+/${path}</loc>`))
+  }
+  // Las URL que solo redirigen no van en el sitemap.
+  for (const path of ["about", "contact", "privacy"]) {
+    assert.doesNotMatch(sitemapBody, new RegExp(`<loc>[^<]+/${path}</loc>`))
   }
   assert.equal(robots.status, 200)
   assert.match(

@@ -6,6 +6,7 @@ import { SoftwareApplicationJsonLd } from "@/components/json-ld"
 import { MascotSection } from "@/components/mascot-section"
 import { Navbar } from "@/components/navbar"
 import { SiteFooter } from "@/components/site-footer"
+import { StudyApp } from "@/components/study-app"
 
 export default function Page() {
   return (
@@ -15,6 +16,7 @@ export default function Page() {
         <Hero />
         <HowItWorks />
         <MascotSection />
+        <StudyApp />
         <Faq />
         <FinalCta />
       </main>
