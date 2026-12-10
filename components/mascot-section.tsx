@@ -10,17 +10,25 @@ import { SectionHeader } from "@/components/section-header"
 import { card, cardHover, container } from "@/lib/styles"
 import { cn } from "@/lib/utils"
 
+// Cada mascota mantiene su pose en reposo y reacciona al pasar el ratón.
 const states = [
-  { name: "Tranquila", text: "Lee mientras estudias.", expression: "idle" },
+  {
+    name: "Tranquila",
+    text: "Lee mientras estudias.",
+    pose: "sleepy",
+    hoverAction: "affirm",
+  },
   {
     name: "Te pilla",
     text: "Te mira y saca un cartel.",
-    expression: "surprise",
+    pose: "surprise",
+    hoverAction: "surprise",
   },
   {
     name: "Celebra",
     text: "Cuando vuelves a tu tarea.",
-    expression: "success",
+    pose: "happy",
+    hoverAction: "success",
   },
 ] as const
 
@@ -78,7 +86,7 @@ export function MascotSection() {
         />
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
-          {states.map(({ name, text, expression }, i) => (
+          {states.map(({ name, text, pose, hoverAction }, i) => (
             <li
               key={name}
               className={cn(
@@ -91,9 +99,9 @@ export function MascotSection() {
               {/* Alto fijo: las expresiones no mueven el layout. */}
               <div className="flex h-40 items-center justify-center">
                 <Mascot
-                  expression={expression}
+                  pose={pose}
+                  hoverAction={hoverAction}
                   hoverClosest="li"
-                  loopDelayMs={i * 1500}
                   className="size-36"
                 />
               </div>

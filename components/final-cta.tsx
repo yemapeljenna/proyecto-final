@@ -11,14 +11,14 @@ export function FinalCta() {
     <section
       id="descargar"
       aria-labelledby="descargar-title"
-      className="bg-dots relative isolate scroll-mt-16 pt-20 pb-16 md:pb-24"
+      className="bg-dots relative isolate scroll-mt-16 pt-28 pb-16 md:pb-24"
     >
       <div className={container}>
         <div className="reveal relative">
           {/* Mascota BoopFace asomándose por detrás de la tarjeta, con las "manitas" delante */}
           <div
             aria-hidden="true"
-            className="absolute top-0 left-1/2 z-0 -translate-x-1/2 -translate-y-[62%]"
+            className="absolute top-0 left-1/2 z-0 -translate-x-1/2 -translate-y-[80%]"
           >
             <div className="peek">
               <Mascot ctaLove className="size-28" />

@@ -64,6 +64,18 @@ function loadBoopFace() {
 
 type Step = BoopFaceAction | [BoopFaceAction, number]
 
+/**
+ * Poses que BoopFace puede mantener fijas. `play()` siempre termina volviendo
+ * a `idle`; `setState()` fija una pose hasta la siguiente acción. Es un método
+ * del elemento que no está en sus tipos (boopface@0.9.2, versión fijada).
+ */
+export type MascotPose = "sleepy" | "surprise" | "happy"
+type PoseCapable = {
+  setState(name: string, opts?: { duration?: number }): void
+}
+/** Tras volver a idle, espera un poco antes de recuperar la pose (evita tirones). */
+const POSE_RESTORE_MS = 350
+
 export type MascotProps = {
   /** Clases del hueco. Debe fijar el tamaño (p. ej. `size-32`): la mascota lo llena. */
   className?: string
@@ -71,15 +83,13 @@ export type MascotProps = {
   /** Saluda (`wink`) al aparecer. */
   greet?: boolean
   /**
-   * Expresión propia: se repite cada `loopMs` mientras está en pantalla
-   * (no con reduced-motion) y al pasar el ratón por `hoverClosest`.
-   * `idle` ya es un bucle por sí sola (parpadea y mira alrededor).
+   * Pose que mantiene en reposo (se recupera tras cualquier acción o
+   * interacción: arrastrar, apretar, antena…).
    */
-  expression?: BoopFaceAction
-  loopMs?: number
-  /** Retraso del primer bucle, para que varias mascotas no vayan sincronizadas. */
-  loopDelayMs?: number
-  /** Selector del ancestro cuyo hover dispara `expression` (por defecto, el hueco). */
+  pose?: MascotPose
+  /** Acción al pasar el ratón por `hoverClosest`; luego vuelve a su `pose`. */
+  hoverAction?: BoopFaceAction
+  /** Selector del ancestro cuyo hover dispara `hoverAction` (por defecto, el hueco). */
   hoverClosest?: string
   /** `love` al pasar por un botón de descarga (`[data-cta="download"]`). */
   ctaLove?: boolean
@@ -103,9 +113,8 @@ export function Mascot({
   className,
   id,
   greet = false,
-  expression,
-  loopMs = 4500,
-  loopDelayMs = 0,
+  pose,
+  hoverAction,
   hoverClosest,
   ctaLove = false,
   faqReactions = false,
@@ -169,10 +178,6 @@ export function Mascot({
       if (cancelled || !face || !wrap) return
       setReady(true)
 
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-
       // Cada reacción nueva invalida la secuencia anterior (p. ej. think → affirm).
       // [acción, ms]: duración máxima; al pasar, empieza el paso siguiente.
       let seq = 0
@@ -199,36 +204,33 @@ export function Mascot({
         void play("wink")
       }
 
-      // Expresión propia: bucle mientras se ve + al pasar el ratón.
-      if (expression && expression !== "idle") {
+      // Pose fija: se aplica al montar y se recupera cada vez que BoopFace
+      // vuelve a `idle` (al acabar una acción o una interacción).
+      if (pose) {
+        const hold = (duration = 320) =>
+          (face as unknown as PoseCapable).setState(pose, { duration })
+        let restore = 0
+        const onFaceState = (event: Event) => {
+          const state = (event as CustomEvent<{ state: string }>).detail?.state
+          if (state !== "idle") return
+          clearTimeout(restore)
+          restore = window.setTimeout(() => hold(), POSE_RESTORE_MS)
+        }
+        face.addEventListener("face-state", onFaceState)
+        if (!greet) hold(0)
+        cleanups.push(() => {
+          clearTimeout(restore)
+          face.removeEventListener("face-state", onFaceState)
+        })
+      }
+
+      if (hoverAction) {
         const hoverTarget = (hoverClosest && wrap.closest(hoverClosest)) || wrap
-        const onEnter = () => void play(expression)
+        const onEnter = () => void play(hoverAction)
         hoverTarget.addEventListener("pointerenter", onEnter)
         cleanups.push(() =>
           hoverTarget.removeEventListener("pointerenter", onEnter)
         )
-
-        if (!reduced) {
-          let inView = false
-          const io = new IntersectionObserver(([entry]) => {
-            inView = entry.isIntersecting
-          })
-          io.observe(wrap)
-          let interval = 0
-          const first = window.setTimeout(() => {
-            if (inView) void play(expression)
-            interval = window.setInterval(() => {
-              if (inView) void play(expression)
-            }, loopMs)
-          }, loopDelayMs + 600)
-          cleanups.push(() => {
-            io.disconnect()
-            clearTimeout(first)
-            clearInterval(interval)
-          })
-        } else {
-          void play(expression)
-        }
       }
 
       // Hover o foco de teclado en cualquier botón de descarga → amor.
@@ -295,9 +297,8 @@ export function Mascot({
   }, [
     active,
     greet,
-    expression,
-    loopMs,
-    loopDelayMs,
+    pose,
+    hoverAction,
     hoverClosest,
     ctaLove,
     faqReactions,
