@@ -72,19 +72,16 @@ await check(
 
 await check("Vercel static homepage config varies by Accept", async () => {
   const config = JSON.parse(await readFile("vercel.json", "utf8"))
-  const homepageHeaders = config.headers.find((rule) => rule.source === "/")
-  const vary = homepageHeaders?.headers.find(
-    (header) => header.key.toLowerCase() === "vary"
-  )?.value
-  assert.match(vary ?? "", /(?:^|,)\s*accept\s*(?:,|$)/i)
-  for (const header of [
-    "RSC",
-    "Next-Router-State-Tree",
-    "Next-Router-Prefetch",
-    "Next-Router-Segment-Prefetch",
-  ]) {
-    assert.match(vary, new RegExp(`(?:^|,)\\s*${header}\\s*(?:,|$)`, "i"))
-  }
+  const homepageRoute = config.routes.find((route) => route.src === "/")
+  const varyTransform = homepageRoute?.transforms.find(
+    (transform) =>
+      transform.type === "response.headers" &&
+      transform.op === "append" &&
+      transform.target?.key.toLowerCase() === "vary" &&
+      transform.args === "Accept"
+  )
+  assert.ok(homepageRoute?.continue)
+  assert.ok(varyTransform, "Expected an edge transform that appends Accept")
 })
 
 await check("unknown Markdown URL returns an agent-friendly 404", async () => {
