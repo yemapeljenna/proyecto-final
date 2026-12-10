@@ -58,7 +58,7 @@ export function InfoPage({
             <Link
               href="/"
               className={cn(
-                "mt-10 inline-flex rounded-md px-1 font-medium text-ink underline decoration-brand-accent decoration-2 underline-offset-4",
+                "mt-10 inline-flex min-h-11 items-center rounded-md px-1 font-medium text-ink underline decoration-brand-accent decoration-2 underline-offset-4",
                 focusRing
               )}
             >

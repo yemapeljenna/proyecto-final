@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Roboto, Space_Grotesk } from "next/font/google"
+import { Roboto, Space_Grotesk } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -28,16 +28,17 @@ export const metadata: Metadata = {
   },
 }
 
+// Dos familias (variables, solo latín) → dos archivos woff2 autoalojados por next/font.
 const spaceGroteskHeading = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-heading",
+  display: "swap",
 })
 
-const roboto = Roboto({ subsets: ["latin"], variable: "--font-sans" })
-
-const fontMono = Geist_Mono({
+const roboto = Roboto({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-sans",
+  display: "swap",
 })
 
 export default function RootLayout({
@@ -51,7 +52,6 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "antialiased",
-        fontMono.variable,
         "font-sans",
         roboto.variable,
         spaceGroteskHeading.variable

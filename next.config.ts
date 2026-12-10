@@ -1,6 +1,22 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  // /_next/static ya sale con "immutable" de serie (y Next no deja cambiarlo).
+  // El favicon se enlaza con un hash en la URL (?icon.<hash>.svg), así que
+  // también puede cachearse un año.
+  async headers() {
+    return [
+      {
+        source: "/icon.svg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ]
+  },
   turbopack: {
     ignoreIssue: [
       {

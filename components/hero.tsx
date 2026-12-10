@@ -1,7 +1,7 @@
 import { DownloadButton } from "@/components/download-button"
 import { Mascot } from "@/components/mascot"
 import { Scribble } from "@/components/scribble"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button-variants"
 import { cn } from "@/lib/utils"
 
 // Cada blob: el wrapper hace parallax y el SVG interior la deriva continua,
@@ -62,7 +62,7 @@ export function Hero() {
           <div className="space-y-6">
             <h1
               id="hero-title"
-              className="hero-enter font-heading text-4xl leading-tight font-bold text-balance text-ink [--enter-delay:100ms] md:text-5xl lg:text-6xl"
+              className="font-heading text-4xl leading-tight font-bold text-balance text-ink md:text-5xl lg:text-6xl"
             >
               Tu mascota <Scribble draw="load">te pilla</Scribble> cuando te
               distraes
@@ -74,15 +74,15 @@ export function Hero() {
           </div>
           <div className="hero-enter mt-8 flex flex-col gap-3 [--enter-delay:400ms] sm:flex-row sm:justify-center md:justify-start">
             <DownloadButton size="xl" />
-            <Button
-              variant="outline"
-              size="lg"
-              nativeButton={false}
-              render={<a href="#como-funciona" />}
-              className={secondaryButtonClass}
+            <a
+              href="#como-funciona"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                secondaryButtonClass
+              )}
             >
               Ver cómo funciona
-            </Button>
+            </a>
           </div>
         </div>
 

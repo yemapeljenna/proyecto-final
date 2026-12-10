@@ -6,7 +6,7 @@ import { container, focusRing } from "@/lib/styles"
 import { cn } from "@/lib/utils"
 
 const linkClass = cn(
-  "rounded-md px-1 text-ink-muted decoration-brand-accent decoration-2 underline-offset-4 hover:text-ink hover:underline",
+  "inline-flex min-h-11 items-center rounded-md px-1 text-ink-muted decoration-brand-accent decoration-2 underline-offset-4 hover:text-ink hover:underline md:min-h-0",
   focusRing
 )
 
@@ -27,8 +27,9 @@ export function SiteFooter() {
       >
         <Link
           href="/"
+          prefetch={false}
           className={cn(
-            "flex items-center gap-2.5 rounded-md text-ink",
+            "flex min-h-11 items-center gap-2.5 rounded-md text-ink",
             focusRing
           )}
         >

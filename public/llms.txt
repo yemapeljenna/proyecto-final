@@ -1,0 +1,16 @@
+# Nombre provisional
+
+> Landing de un proyecto académico del ciclo de Desarrollo de Aplicaciones Web (DAW): una idea de app de escritorio para Windows, en desarrollo y con nombre provisional, en la que una mascota te acompaña mientras estudias y te avisa con humor si te distraes, sin bloquear el ordenador.
+
+No es un producto comercial ni hay una empresa detrás. No hay precios, teléfono ni dirección.
+
+## Páginas
+
+- [Inicio](https://proyecto-final-cyan-eight.vercel.app/): qué hace la app, cómo funciona, la mascota y preguntas frecuentes.
+- [Sobre el proyecto](https://proyecto-final-cyan-eight.vercel.app/sobre): contexto académico y con qué está hecha la web.
+- [Privacidad](https://proyecto-final-cyan-eight.vercel.app/privacidad): qué datos trata la web (ninguno personal; solo la preferencia de tema en el navegador).
+- [Contacto](https://proyecto-final-cyan-eight.vercel.app/contacto): incidencias del repositorio en GitHub.
+
+## Código
+
+- [Repositorio en GitHub](https://github.com/yemapeljenna/proyecto-final)

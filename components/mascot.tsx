@@ -53,12 +53,29 @@ const THINK_MS = 1800
 /** Se monta un poco antes de entrar en pantalla y se desmonta al alejarse. */
 const PRELOAD_MARGIN = "200px"
 
+/**
+ * Espera a que la página haya cargado y el navegador esté libre. BoopFace pesa
+ * (~115 KB y ~1 s de CPU en un móvil lento): así no compite con el primer
+ * pintado ni con el LCP. Mientras tanto se ve el marcador rosa del hueco.
+ */
+function whenIdleAfterLoad() {
+  return new Promise<void>((resolve) => {
+    // Safari no tiene requestIdleCallback: allí basta un pequeño retraso.
+    const idle = () =>
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(() => resolve(), { timeout: 2500 })
+        : setTimeout(resolve, 1200)
+    if (document.readyState === "complete") idle()
+    else window.addEventListener("load", idle, { once: true })
+  })
+}
+
 // Un solo import para todas las instancias (build Full: skins y 3D incluidos).
 let boopFaceReady: Promise<unknown> | undefined
 function loadBoopFace() {
-  boopFaceReady ??= import("boopface").then(() =>
-    customElements.whenDefined("boop-face")
-  )
+  boopFaceReady ??= whenIdleAfterLoad()
+    .then(() => import("boopface"))
+    .then(() => customElements.whenDefined("boop-face"))
   return boopFaceReady
 }
 

@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button-variants"
 import { cn } from "@/lib/utils"
 
 // Botón rosa #E8A0BF con texto on-pink: #2B2B2B (≈ 6.9:1) en claro,
@@ -30,12 +30,13 @@ export function DownloadButton({
   size?: "lg" | "xl"
 }) {
   return (
-    <Button
-      size="lg"
-      nativeButton={false}
+    <Link
+      href="/#descargar"
+      prefetch={false}
       // data-cta: la mascota (components/mascot.tsx) reacciona con "love" al hover/foco.
-      render={<Link href="/#descargar" data-cta="download" />}
+      data-cta="download"
       className={cn(
+        buttonVariants({ size: "lg" }),
         downloadButtonClass,
         size === "xl" && "h-12 gap-2 px-6 text-base [&_svg]:size-5",
         className
@@ -43,6 +44,6 @@ export function DownloadButton({
     >
       <WindowsIcon />
       Descargar para Windows
-    </Button>
+    </Link>
   )
 }
