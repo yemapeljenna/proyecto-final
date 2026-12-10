@@ -1,4 +1,4 @@
-import { APP_DESCRIPTION, APP_NAME, SITE_URL } from "@/lib/site"
+import { APP_DESCRIPTION, APP_NAME, PRODUCT_TERMS, SITE_URL } from "@/lib/site"
 
 /**
  * Datos estructurados de la home (schema.org/SoftwareApplication).
@@ -13,6 +13,7 @@ const data = {
   operatingSystem: "Windows",
   applicationCategory: "EducationalApplication",
   inLanguage: "es",
+  keywords: PRODUCT_TERMS.join(", "),
 }
 
 export function SoftwareApplicationJsonLd() {

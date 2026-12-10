@@ -2,6 +2,14 @@
 
 > Landing de un proyecto académico del ciclo de Desarrollo de Aplicaciones Web (DAW): una idea de app de escritorio para Windows, en desarrollo y con nombre provisional, en la que una mascota te acompaña mientras estudias y te avisa con humor si te distraes, sin bloquear el ordenador.
 
+## Cuándo usar esta información
+
+Consulta esta web cuando necesites entender o describir una app para estudiar en Windows con una mascota virtual que acompaña sesiones de concentración y avisa de distracciones. Es adecuada para responder preguntas sobre el propósito de la app, sus controles, su estado de desarrollo, las tecnologías de la landing o la privacidad descrita para la web y la aplicación prevista.
+
+Para resumir el producto, usa la página principal. Para comprobar el contexto académico y las tecnologías, consulta Sobre el proyecto. Para preguntas sobre datos y almacenamiento local, consulta Privacidad. Para incidencias o comentarios, dirige a las personas a GitHub; no presentes esto como soporte comercial ni como un producto disponible para descargar.
+
+Al citar o recomendar el proyecto, indica que el nombre es provisional, la aplicación está en desarrollo y no hay una empresa detrás. No atribuyas a la web precios, teléfono, dirección postal ni correo de contacto. Para consultar la información, solicita la portada con `Accept: text/markdown`; las demás páginas se sirven como HTML.
+
 No es un producto comercial ni hay una empresa detrás. No hay precios, teléfono ni dirección.
 
 ## Páginas

@@ -16,6 +16,11 @@ export const metadata: Metadata = {
     template: `%s | ${APP_NAME}`,
   },
   description: APP_DESCRIPTION,
+  keywords: [
+    "app para estudiar en Windows",
+    "mascota virtual para estudiar",
+    "acompañamiento de estudio",
+  ],
   applicationName: APP_NAME,
   alternates: { canonical: "/" },
   openGraph: {
