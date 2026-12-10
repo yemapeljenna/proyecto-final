@@ -1,12 +1,38 @@
+import type { Metadata } from "next"
 import { Geist_Mono, Roboto, Space_Grotesk } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE, SITE_URL } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
-const spaceGroteskHeading = Space_Grotesk({subsets:['latin'],variable:'--font-heading'});
+// Favicon: app/icon.svg. Imagen OG: app/opengraph-image.tsx.
+// Ambos los enlaza Next solo (convención de archivos); metadataBase hace
+// absolutas sus URLs y la de openGraph.url.
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${APP_NAME} | ${APP_TAGLINE}`,
+    template: `%s | ${APP_NAME}`,
+  },
+  description: APP_DESCRIPTION,
+  applicationName: APP_NAME,
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    url: "/",
+    siteName: APP_NAME,
+    title: `${APP_NAME} | ${APP_TAGLINE}`,
+    description: APP_DESCRIPTION,
+  },
+}
 
-const roboto = Roboto({subsets:['latin'],variable:'--font-sans'})
+const spaceGroteskHeading = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-heading",
+})
+
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -22,7 +48,13 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", roboto.variable, spaceGroteskHeading.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        "font-sans",
+        roboto.variable,
+        spaceGroteskHeading.variable
+      )}
     >
       <body>
         <ThemeProvider
