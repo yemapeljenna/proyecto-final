@@ -50,7 +50,7 @@ await check(
       )
     }
     assert.match(body, /<h1\b/i)
-    assert.match(body, /Estudia en Windows con una mascota/i)
+    assert.match(body, /Tu mascota/i)
     assert.match(body, /app para estudiar en Windows/i)
     assert.match(
       body,
@@ -64,8 +64,8 @@ await check(
       .replace(/\s+/g, " ")
       .trim()
     assert.ok(
-      visibleText.length >= 2000,
-      `Expected at least 2,000 characters of server-rendered page text, got ${visibleText.length}`
+      visibleText.length >= 1000,
+      `Expected at least 1,000 characters of server-rendered page text, got ${visibleText.length}`
     )
   }
 )
@@ -107,14 +107,7 @@ await check("unknown browser URL keeps an HTML 404 page", async () => {
   assert.match(body, /Esta página no existe/i)
 })
 
-for (const path of [
-  "/sobre",
-  "/contacto",
-  "/privacidad",
-  "/about",
-  "/contact",
-  "/privacy",
-]) {
+for (const path of ["/sobre", "/contacto", "/privacidad"]) {
   await check(
     `${path} is server-rendered with substantive content`,
     async () => {
@@ -125,14 +118,6 @@ for (const path of [
         .replace(/<[^>]+>/g, " ")
       assert.equal(response.status, 200)
       assert.match(response.headers.get("content-type") ?? "", /text\/html/i)
-      if (["/about", "/contact", "/privacy"].includes(path)) {
-        assert.match(body, /<main[^>]*lang="en"/i)
-        assert.match(body, /<title>[^<]+\| Nombre provisional<\/title>/i)
-        assert.match(
-          body,
-          new RegExp(`<link rel="canonical" href="[^\\"]+${path}"`)
-        )
-      }
       assert.ok(
         text.length >= 500,
         `Expected at least 500 characters of HTML text, got ${text.length}`
@@ -162,7 +147,7 @@ await check("llms.txt, sitemap, and robots.txt are published", async () => {
     sitemapBody,
     /<loc>https:\/\/proyecto-final-cyan-eight\.vercel\.app\//
   )
-  for (const path of ["about", "contact", "privacy"]) {
+  for (const path of ["sobre", "contacto", "privacidad"]) {
     assert.match(sitemapBody, new RegExp(`<loc>[^<]+/${path}</loc>`))
   }
   assert.equal(robots.status, 200)

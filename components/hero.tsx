@@ -64,12 +64,12 @@ export function Hero() {
               id="hero-title"
               className="font-heading text-4xl leading-tight font-bold text-balance text-ink md:text-5xl lg:text-6xl"
             >
-              Estudia en Windows con una mascota que te{" "}
-              <Scribble draw="load">pilla</Scribble> si te distraes
+              Tu mascota <Scribble draw="load">te pilla</Scribble> cuando te
+              distraes
             </h1>
             <p className="hero-enter mx-auto max-w-xl text-lg leading-relaxed text-pretty text-ink-muted [--enter-delay:250ms] md:mx-0">
-              Una app de estudio para Windows que te acompaña y te anima a
-              volver a tu tarea con humor, sin bloquearte el ordenador.
+              Una app para Windows que te acompaña mientras estudias y te
+              devuelve a tu tarea con humor, sin bloquearte el ordenador.
             </p>
           </div>
           <div className="hero-enter mt-8 flex flex-col gap-3 [--enter-delay:400ms] sm:flex-row sm:justify-center md:justify-start">

@@ -19,12 +19,10 @@ export function pageMetadata({
   title,
   description,
   path,
-  locale = "es_ES",
 }: {
   title: string
   description: string
   path: string
-  locale?: "en_US" | "es_ES"
 }): Metadata {
   return {
     title,
@@ -32,7 +30,7 @@ export function pageMetadata({
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      locale,
+      locale: "es_ES",
       siteName: APP_NAME,
       url: path,
       title: `${title} | ${APP_NAME}`,
