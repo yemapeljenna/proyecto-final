@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { LogoMark } from "@/components/logo-mark"
 import { APP_NAME } from "@/lib/site"
 import { container, focusRing } from "@/lib/styles"
@@ -8,6 +10,12 @@ const linkClass = cn(
   focusRing
 )
 
+const FOOTER_LINKS = [
+  { href: "/sobre", label: "Sobre el proyecto" },
+  { href: "/privacidad", label: "Privacidad" },
+  { href: "/contacto", label: "Contacto" },
+] as const
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
@@ -17,23 +25,26 @@ export function SiteFooter() {
           "flex flex-col items-center gap-6 py-10 text-sm md:flex-row md:justify-between"
         )}
       >
-        <div className="flex items-center gap-2.5 text-ink">
+        <Link
+          href="/"
+          className={cn(
+            "flex items-center gap-2.5 rounded-md text-ink",
+            focusRing
+          )}
+        >
           <LogoMark className="size-7" />
           <span className="font-heading font-semibold">{APP_NAME}</span>
-        </div>
+        </Link>
 
         <nav aria-label="Pie de página">
-          <ul className="flex gap-6">
-            <li>
-              <a href="#" className={linkClass}>
-                Privacidad
-              </a>
-            </li>
-            <li>
-              <a href="#" className={linkClass}>
-                Contacto
-              </a>
-            </li>
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {FOOTER_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={linkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 

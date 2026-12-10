@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -32,7 +34,7 @@ export function DownloadButton({
       size="lg"
       nativeButton={false}
       // data-cta: la mascota (components/mascot.tsx) reacciona con "love" al hover/foco.
-      render={<a href="#descargar" data-cta="download" />}
+      render={<Link href="/#descargar" data-cta="download" />}
       className={cn(
         downloadButtonClass,
         size === "xl" && "h-12 gap-2 px-6 text-base [&_svg]:size-5",

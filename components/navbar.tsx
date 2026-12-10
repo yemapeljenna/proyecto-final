@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { MenuIcon } from "lucide-react"
 
 import { DownloadButton } from "@/components/download-button"
@@ -21,9 +22,9 @@ import { container, focusRing } from "@/lib/styles"
 import { cn } from "@/lib/utils"
 
 const NAV_LINKS = [
-  { href: "#como-funciona", label: "Cómo funciona" },
-  { href: "#mascota", label: "La mascota" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "/#como-funciona", label: "Cómo funciona" },
+  { href: "/#mascota", label: "La mascota" },
+  { href: "/#preguntas", label: "Preguntas" },
 ] as const
 
 // Colores vía tokens de globals.css (cambian solos con .dark).
@@ -46,8 +47,8 @@ export function Navbar() {
           "flex h-16 items-center justify-between gap-4"
         )}
       >
-        <a
-          href="#"
+        <Link
+          href="/"
           className={cn(
             "flex items-center gap-2.5 rounded-lg px-1 py-1 text-ink",
             focusRing
@@ -55,7 +56,7 @@ export function Navbar() {
         >
           <LogoMark className="size-9" />
           <span className="font-heading text-lg font-semibold">{APP_NAME}</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (

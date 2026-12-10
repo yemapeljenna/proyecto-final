@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   },
   description: APP_DESCRIPTION,
   applicationName: APP_NAME,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "es_ES",
