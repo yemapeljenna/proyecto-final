@@ -54,26 +54,54 @@ const THINK_MS = 1800
 const PRELOAD_MARGIN = "200px"
 
 /**
- * Espera a que la página haya cargado y el navegador esté libre. BoopFace pesa
- * (~115 KB y ~1 s de CPU en un móvil lento): así no compite con el primer
- * pintado ni con el LCP. Mientras tanto se ve el marcador rosa del hueco.
+ * Cuándo cargar BoopFace (~115 KB y ~1 s de CPU en un móvil lento): con la
+ * primera interacción (ratón, toque, rueda, scroll o teclado) o, si no hay
+ * ninguna, a los LOAD_FALLBACK_MS de terminar la carga. Así su inicialización
+ * no bloquea el hilo principal mientras la página se está mostrando.
+ * Mientras tanto se ve el marcador rosa del hueco (mismo tamaño: sin CLS).
  */
-function whenIdleAfterLoad() {
+const LOAD_FALLBACK_MS = 6000
+const INTERACTION_EVENTS = [
+  "pointermove",
+  "pointerdown",
+  "touchstart",
+  "wheel",
+  "scroll",
+  "keydown",
+] as const
+
+function whenReadyToLoad() {
   return new Promise<void>((resolve) => {
-    // Safari no tiene requestIdleCallback: allí basta un pequeño retraso.
-    const idle = () =>
-      typeof window.requestIdleCallback === "function"
-        ? window.requestIdleCallback(() => resolve(), { timeout: 2500 })
-        : setTimeout(resolve, 1200)
-    if (document.readyState === "complete") idle()
-    else window.addEventListener("load", idle, { once: true })
+    let started = false
+    let fallback = 0
+    const start = () => {
+      if (started) return
+      started = true
+      clearTimeout(fallback)
+      for (const type of INTERACTION_EVENTS)
+        window.removeEventListener(type, start)
+      // Safari no tiene requestIdleCallback: allí basta un pequeño retraso.
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(() => resolve(), { timeout: 1000 })
+      } else {
+        setTimeout(resolve, 50)
+      }
+    }
+    for (const type of INTERACTION_EVENTS) {
+      window.addEventListener(type, start, { passive: true })
+    }
+    const armFallback = () => {
+      fallback = window.setTimeout(start, LOAD_FALLBACK_MS)
+    }
+    if (document.readyState === "complete") armFallback()
+    else window.addEventListener("load", armFallback, { once: true })
   })
 }
 
 // Un solo import para todas las instancias (build Full: skins y 3D incluidos).
 let boopFaceReady: Promise<unknown> | undefined
 function loadBoopFace() {
-  boopFaceReady ??= whenIdleAfterLoad()
+  boopFaceReady ??= whenReadyToLoad()
     .then(() => import("boopface"))
     .then(() => customElements.whenDefined("boop-face"))
   return boopFaceReady
